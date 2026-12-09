@@ -26,7 +26,7 @@
   .grid-bg { position:fixed; inset:0; z-index:0; pointer-events:none; background-image:linear-gradient(to right,var(--gl) 1px,transparent 1px),linear-gradient(to bottom,var(--gl) 1px,transparent 1px); background-size:32px 32px; -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 42%,black 30%,transparent 85%); mask-image:radial-gradient(ellipse 70% 60% at 50% 42%,black 30%,transparent 85%); }
   .sc { background-color: var(--card-bg); border: 1px solid var(--card-border); border-radius: 24px; box-shadow: var(--shadow); transition: transform .22s var(--ease), border-color .22s ease, background-color .22s ease, box-shadow .22s ease; }
   .si { background-color: var(--card-inner); border: 1px solid var(--card-border); border-radius: 14px; transition: transform .22s var(--ease), border-color .22s ease, background-color .22s ease; }
-  .si:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .si:hover { border-color: var(--accent); transform: translateY(-2px); } .project-slide.si:hover { background-color: var(--slide-hover-bg, var(--card-inner)); border-color: var(--slide-hover-border, var(--accent)); }
   .lr:hover { background-color: var(--card-hover); border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow), 0 0 0 1px var(--accent); }
   .ib { width:48px; height:48px; padding:8px; border-radius:14px; background-color:color-mix(in srgb,var(--accent) 6%,var(--card-bg)); border:1px solid color-mix(in srgb,var(--accent) 16%,var(--card-border)); display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden; transition:background-color .25s ease,border-color .25s ease; } .ib-sm{width:38px;height:38px;padding:5px;border-radius:11px;} .ib img{width:100%;height:100%;object-fit:contain;border-radius:6px;display:block;}
   .top-fade { position:fixed; top:0; left:0; right:0; height:64px; z-index:30; pointer-events:none; background:linear-gradient(to bottom,var(--fade) 0%,color-mix(in srgb,var(--fade) 80%,transparent) 45%,transparent 100%); -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,0.85) 0%,transparent 100%); mask-image:linear-gradient(to bottom,rgba(0,0,0,0.85) 0%,transparent 100%); opacity:0; transition:opacity .35s var(--ease); }
@@ -36,7 +36,7 @@
   .acc-col { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .38s var(--ease), opacity .26s ease; }
   .acc-col.open { grid-template-rows:1fr; opacity:1; }
   .acc-in { overflow:hidden; }
-  .projects-track { display:flex; gap:0.75rem; overflow-x:auto; scroll-snap-type:x proximity; scroll-behavior:smooth; padding:8px 6px 12px; margin:-4px -6px -8px; scrollbar-width:none; }
+  .projects-track { display:flex; gap:0.75rem; overflow-x:auto; scroll-snap-type:x proximity; scroll-behavior:smooth; padding:6px 2px 10px; margin:0; scrollbar-width:none; }
   .projects-track::-webkit-scrollbar { display:none; }
   .project-slide { flex:0 0 85%; scroll-snap-align:start; }
   @media(min-width:480px){ .project-slide{ flex:0 0 72%; } }
@@ -71,7 +71,7 @@ function adaptIcons(){
   document.querySelectorAll('.ib img').forEach(img=>{
     const box = img.closest('.ib'); if(!box) return;
     const s = img.getAttribute('src')||''; const k = s.length+':'+s.slice(0,80);
-    const apply = ([r,g,b])=>{ const mono=Math.max(r,g,b)-Math.min(r,g,b)<20; box.style.backgroundColor=mono?"rgba(255,255,255,0.08)":`rgba(${r},${g},${b},0.22)`; box.style.borderColor=mono?"rgba(255,255,255,0.18)":`rgba(${r},${g},${b},0.42)`; };
+    const apply = ([r,g,b])=>{ const mono=Math.max(r,g,b)-Math.min(r,g,b)<20; const sl=img.closest(".project-slide"); box.style.backgroundColor=mono?"rgba(255,255,255,0.08)":`rgba(${r},${g},${b},0.22)`; box.style.borderColor=mono?"rgba(255,255,255,0.18)":`rgba(${r},${g},${b},0.42)`; if(sl){sl.style.setProperty("--slide-hover-bg",mono?"rgba(255,255,255,0.06)":`rgba(${r},${g},${b},0.16)`);sl.style.setProperty("--slide-hover-border",mono?"rgba(255,255,255,0.24)":`rgba(${r},${g},${b},0.42)`);} };
     if(_acc.has(k)){ apply(_acc.get(k)); return; }
     const run = ()=>{
       try{
